@@ -1,0 +1,12 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+# motors trained inside the app, and logs written by inference.py
+models/motors/*
+!models/motors/.gitkeep
+**/logs/
+tests/fixtures/
+recordings/
+*.zip
+.mypy_cache/

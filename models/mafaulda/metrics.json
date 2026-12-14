@@ -1,0 +1,747 @@
+{
+ "motor_id": "mafaulda",
+ "motor_name": "MaFaulDa reference model",
+ "kind": "reference",
+ "dataset": "MaFaulDa portion (113 of 1,951 recordings), SpectraQuest machinery fault simulator, 50 kHz",
+ "versions": {
+  "python": "3.14.6",
+  "scikit-learn": "1.9.1",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5"
+ },
+ "files_by_class": {
+  "horizontal-misalignment": 16,
+  "imbalance": 24,
+  "normal": 25,
+  "overhang": 16,
+  "underhang": 16,
+  "vertical-misalignment": 16
+ },
+ "windows_by_class": {
+  "horizontal-misalignment": 336,
+  "imbalance": 504,
+  "normal": 525,
+  "overhang": 336,
+  "underhang": 336,
+  "vertical-misalignment": 336
+ },
+ "window_seconds": 1.0,
+ "stride_seconds": 0.2,
+ "sampling_hz": 50000,
+ "normal_split_files": {
+  "train": 15,
+  "calibration": 5,
+  "validation": 5
+ },
+ "normal_split_names": {
+  "train": [
+   "normal/12.288.csv",
+   "normal/16.1792.csv",
+   "normal/20.2752.csv",
+   "normal/22.3232.csv",
+   "normal/26.624.csv",
+   "normal/30.72.csv",
+   "normal/32.9728.csv",
+   "normal/36.4544.csv",
+   "normal/40.3456.csv",
+   "normal/42.3936.csv",
+   "normal/46.2848.csv",
+   "normal/51.8144.csv",
+   "normal/53.8624.csv",
+   "normal/57.9584.csv",
+   "normal/61.44.csv"
+  ],
+  "calibration": [
+   "normal/14.336.csv",
+   "normal/24.576.csv",
+   "normal/34.2016.csv",
+   "normal/44.6464.csv",
+   "normal/55.7056.csv"
+  ],
+  "validation": [
+   "normal/18.432.csv",
+   "normal/28.8768.csv",
+   "normal/38.2976.csv",
+   "normal/48.9472.csv",
+   "normal/59.5968.csv"
+  ]
+ },
+ "thresholds": {
+  "baseline_raw": 0.005787434074909226,
+  "warning_raw": 0.06745181044703534,
+  "shutdown_raw": 0.07668611199949635,
+  "warning_percentile": 95,
+  "shutdown_percentile": 99,
+  "warning_norm": 0.5,
+  "shutdown_norm": 0.9,
+  "consecutive_windows": 3,
+  "derived_from": "held-out normal calibration recordings only"
+ },
+ "stage1_validation": {
+  "auc_normal_val_vs_all_faults": 0.8507318078746651,
+  "false_alarm_rate_validation_normal_windows": 0.18095238095238095,
+  "false_stop_rate_validation_normal_files": 0.2,
+  "recall_by_fault_class_at_warning": {
+   "horizontal-misalignment": 0.23214285714285715,
+   "imbalance": 0.8650793650793651,
+   "overhang": 0.8065476190476191,
+   "underhang": 0.8630952380952381,
+   "vertical-misalignment": 0.47619047619047616
+  },
+  "files_reaching_stop_by_fault_class": {
+   "horizontal-misalignment": 0.3125,
+   "imbalance": 0.875,
+   "overhang": 0.75,
+   "underhang": 0.875,
+   "vertical-misalignment": 0.5
+  },
+  "validation_normal_windows": 105,
+  "fault_windows": 1848
+ },
+ "split_stability": {
+  "rotations": 5,
+  "auc_mean": 0.9248526077097505,
+  "auc_sd": 0.043003029636356,
+  "false_alarm_mean": 0.08571428571428572,
+  "false_alarm_sd": 0.09035079029052513,
+  "fault_recall_mean": 0.7022727272727273,
+  "fault_recall_sd": 0.11421590006535585,
+  "note": "Same method, five different choices of which normal files are held out."
+ },
+ "stage2_classifier": {
+  "split": "per class, files sorted by speed, every 3rd file held out (speed range covered in train and test)",
+  "accuracy_held_out_files": 0.8134920634920635,
+  "macro_f1": 0.7804631211714023,
+  "per_class": {
+   "horizontal-misalignment": {
+    "precision": 0.72,
+    "recall": 0.5142857142857142,
+    "f1": 0.6,
+    "windows": 105
+   },
+   "imbalance": {
+    "precision": 0.9520958083832335,
+    "recall": 0.9464285714285714,
+    "f1": 0.9492537313432836,
+    "windows": 168
+   },
+   "normal": {
+    "precision": 0.7962085308056872,
+    "recall": 1.0,
+    "f1": 0.8865435356200527,
+    "windows": 168
+   },
+   "overhang": {
+    "precision": 0.7293233082706767,
+    "recall": 0.9238095238095239,
+    "f1": 0.8151260504201681,
+    "windows": 105
+   },
+   "underhang": {
+    "precision": 0.8723404255319149,
+    "recall": 0.780952380952381,
+    "f1": 0.8241206030150754,
+    "windows": 105
+   },
+   "vertical-misalignment": {
+    "precision": 0.7236842105263158,
+    "recall": 0.5238095238095238,
+    "f1": 0.6077348066298343,
+    "windows": 105
+   }
+  },
+  "classes": [
+   "horizontal-misalignment",
+   "imbalance",
+   "normal",
+   "overhang",
+   "underhang",
+   "vertical-misalignment"
+  ],
+  "confusion_matrix": [
+   [
+    54,
+    0,
+    20,
+    10,
+    0,
+    21
+   ],
+   [
+    0,
+    159,
+    0,
+    9,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    168,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    97,
+    8,
+    0
+   ],
+   [
+    0,
+    0,
+    6,
+    17,
+    82,
+    0
+   ],
+   [
+    21,
+    8,
+    17,
+    0,
+    4,
+    55
+   ]
+  ],
+  "train_files": 77,
+  "test_files": 36,
+  "reference_style_random_file_split_accuracy_mean": 0.7425925925925926,
+  "reference_style_random_file_split_accuracy_sd": 0.057399482543729445,
+  "tested_not_adopted": "Adding running speed and speed-normalised frequency as inputs changed accuracy by about 2 points (0.81 to 0.82-0.84); not adopted so the model does not need a speed input."
+ },
+ "previous_reference_run": {
+  "dataset": "MaFaulDa portion downloaded 2026-12-11",
+  "files_by_class": {
+   "horizontal-misalignment": 16,
+   "imbalance": 24,
+   "normal": 25,
+   "overhang": 16,
+   "underhang": 16,
+   "vertical-misalignment": 16
+  },
+  "windows_by_class": {
+   "horizontal-misalignment": 336,
+   "imbalance": 504,
+   "normal": 525,
+   "overhang": 336,
+   "underhang": 336,
+   "vertical-misalignment": 336
+  },
+  "window_seconds": 1.0,
+  "stride_seconds": 0.2,
+  "sampling_hz": 50000,
+  "normal_split_files": {
+   "train": 15,
+   "calibration": 5,
+   "validation": 5
+  },
+  "warning_threshold_raw_score": 0.07654332733699704,
+  "shutdown_threshold_raw_score": 0.09049277957314326,
+  "stage1_validation": {
+   "auc_normal_val_vs_all_faults": 0.8774994846423418,
+   "false_alarm_rate_validation_normal_windows": 0.0,
+   "recall_by_fault_class_at_warning": {
+    "horizontal-misalignment": 0.11011904761904762,
+    "imbalance": 0.7321428571428571,
+    "overhang": 0.6666666666666666,
+    "underhang": 0.6785714285714286,
+    "vertical-misalignment": 0.2916666666666667
+   }
+  },
+  "stage2_classifier": {
+   "accuracy_held_out_files": 0.3543417366946779,
+   "per_class_f1": {
+    "horizontal-misalignment": 0.13513513513513514,
+    "imbalance": 0.5684931506849316,
+    "normal": 0.14772727272727273,
+    "overhang": 0.5555555555555556,
+    "underhang": 0.21621621621621623,
+    "vertical-misalignment": 0.35268817204301073,
+    "macro avg": 0.3293025837270203,
+    "weighted avg": 0.3326917164304417
+   }
+  },
+  "note": "Real rig data. Do not copy weights/threshold to team 5V motor."
+ },
+ "quality_gate": {
+  "profile": "prototype",
+  "verdict": "GREEN",
+  "checks": [
+   {
+    "id": "schema",
+    "name": "Usable sensor channels",
+    "status": "pass",
+    "value": "6 vibration channel(s) alive",
+    "rule": "at least 1 live vibration channel",
+    "detail": "Columns were mapped to vibration, current, speed, temperature, sound or other.",
+    "fix": ""
+   },
+   {
+    "id": "sampling",
+    "name": "Sampling rate",
+    "status": "pass",
+    "value": "50000 Hz (documented MaFaulDa rate)",
+    "rule": ">= 365 Hz (10 x shaft 36 Hz)",
+    "detail": "Fast enough to see vibration up to about 5 times the shaft frequency.",
+    "fix": ""
+   },
+   {
+    "id": "normal_amount",
+    "name": "Normal running data",
+    "status": "pass",
+    "value": "125 s in 25 recording(s)",
+    "rule": ">= 60 s in >= 3 recordings (fail below 20 s or 3 recordings)",
+    "detail": "Normal data defines what healthy means for this motor; thresholds are only as good as this baseline.",
+    "fix": ""
+   },
+   {
+    "id": "faults",
+    "name": "Fault recordings",
+    "status": "pass",
+    "value": "horizontal-misalignment: 16, imbalance: 24, overhang: 16, underhang: 16, vertical-misalignment: 16",
+    "rule": ">= 3 recordings per fault",
+    "detail": "Enough recordings per fault to test each one separately.",
+    "fix": ""
+   },
+   {
+    "id": "dead",
+    "name": "Dead or constant sensors",
+    "status": "pass",
+    "value": "none",
+    "rule": "no dead channel used",
+    "detail": "Every channel used carries signal.",
+    "fix": ""
+   },
+   {
+    "id": "nan",
+    "name": "Missing values and outliers",
+    "status": "pass",
+    "value": "0.00% missing, 0.00% extreme",
+    "rule": "< 5% each",
+    "detail": "Missing values are interpolated inside each recording; extreme spikes are counted, not removed.",
+    "fix": ""
+   },
+   {
+    "id": "consistency",
+    "name": "Normal runs agree with each other",
+    "status": "pass",
+    "value": "strength spread 14%",
+    "rule": "spread < 35%, one cluster",
+    "detail": "Vibration strength differs between normal recordings.",
+    "fix": ""
+   },
+   {
+    "id": "operating",
+    "name": "Operating condition spread",
+    "status": "info",
+    "value": "speed 41%",
+    "rule": "speed and current within 15% between recordings",
+    "detail": "Speed or current changes between recordings; the model can mistake a speed change for a fault.",
+    "fix": ""
+   },
+   {
+    "id": "auc",
+    "name": "Fault detection test (held-out)",
+    "status": "pass",
+    "value": "AUC 0.851",
+    "rule": ">= 0.7 pass, 0.55-0.7 review, < 0.55 fail",
+    "detail": "AUC is the chance that a fault window scores higher than a normal window (0.5 = coin flip, 1.0 = perfect).",
+    "fix": ""
+   },
+   {
+    "id": "false_alarm",
+    "name": "False alarms on held-out normal",
+    "status": "pass",
+    "value": "18.1% of windows",
+    "rule": "< 20% pass, 20%-40% review, > 40% fail",
+    "detail": "Share of healthy windows from unseen recordings that still raised a warning.",
+    "fix": ""
+   },
+   {
+    "id": "leakage",
+    "name": "Independent test data",
+    "status": "pass",
+    "value": "split by recording, 0.0% duplicate rows",
+    "rule": "split by recording, no duplicates",
+    "detail": "Training, calibration and validation use different recordings.",
+    "fix": ""
+   }
+  ],
+  "relay_allowed": false,
+  "export_allowed": true,
+  "reasons": [
+   "This is the MaFaulDa reference model: it is never connected to a relay or copied to another motor.",
+   "All checks pass."
+  ],
+  "fixes": [],
+  "production_gaps": [
+   {
+    "name": "Normal running data",
+    "status": "warn",
+    "value": "125 s in 25 recording(s)",
+    "rule": ">= 300 s in >= 5 recordings (fail below 60 s or 3 recordings)",
+    "fix": "Record at least 5 separate normal runs of 60 s each at the normal voltage and load."
+   },
+   {
+    "name": "Operating condition spread",
+    "status": "warn",
+    "value": "speed 41%",
+    "rule": "speed and current within 15% between recordings",
+    "fix": "Keep voltage and load fixed, or record normal at each operating point."
+   },
+   {
+    "name": "False alarms on held-out normal",
+    "status": "warn",
+    "value": "18.1% of windows",
+    "rule": "< 10% pass, 10%-20% review, > 20% fail",
+    "fix": "Record normal at more speeds and loads so the baseline covers real running."
+   }
+  ]
+ },
+ "quality_gate_production": {
+  "profile": "production",
+  "verdict": "YELLOW",
+  "checks": [
+   {
+    "id": "schema",
+    "name": "Usable sensor channels",
+    "status": "pass",
+    "value": "6 vibration channel(s) alive",
+    "rule": "at least 1 live vibration channel",
+    "detail": "Columns were mapped to vibration, current, speed, temperature, sound or other.",
+    "fix": ""
+   },
+   {
+    "id": "sampling",
+    "name": "Sampling rate",
+    "status": "pass",
+    "value": "50000 Hz (documented MaFaulDa rate)",
+    "rule": ">= 500 Hz (10 x shaft 36 Hz)",
+    "detail": "Fast enough to see vibration up to about 5 times the shaft frequency.",
+    "fix": ""
+   },
+   {
+    "id": "normal_amount",
+    "name": "Normal running data",
+    "status": "warn",
+    "value": "125 s in 25 recording(s)",
+    "rule": ">= 300 s in >= 5 recordings (fail below 60 s or 3 recordings)",
+    "detail": "Normal data defines what healthy means for this motor; thresholds are only as good as this baseline.",
+    "fix": "Record at least 5 separate normal runs of 60 s each at the normal voltage and load."
+   },
+   {
+    "id": "faults",
+    "name": "Fault recordings",
+    "status": "pass",
+    "value": "horizontal-misalignment: 16, imbalance: 24, overhang: 16, underhang: 16, vertical-misalignment: 16",
+    "rule": ">= 3 recordings per fault",
+    "detail": "Enough recordings per fault to test each one separately.",
+    "fix": ""
+   },
+   {
+    "id": "dead",
+    "name": "Dead or constant sensors",
+    "status": "pass",
+    "value": "none",
+    "rule": "no dead channel used",
+    "detail": "Every channel used carries signal.",
+    "fix": ""
+   },
+   {
+    "id": "nan",
+    "name": "Missing values and outliers",
+    "status": "pass",
+    "value": "0.00% missing, 0.00% extreme",
+    "rule": "< 2% each",
+    "detail": "Missing values are interpolated inside each recording; extreme spikes are counted, not removed.",
+    "fix": ""
+   },
+   {
+    "id": "consistency",
+    "name": "Normal runs agree with each other",
+    "status": "pass",
+    "value": "strength spread 14%",
+    "rule": "spread < 35%, one cluster",
+    "detail": "Vibration strength differs between normal recordings.",
+    "fix": ""
+   },
+   {
+    "id": "operating",
+    "name": "Operating condition spread",
+    "status": "warn",
+    "value": "speed 41%",
+    "rule": "speed and current within 15% between recordings",
+    "detail": "Speed or current changes between recordings; the model can mistake a speed change for a fault.",
+    "fix": "Keep voltage and load fixed, or record normal at each operating point."
+   },
+   {
+    "id": "auc",
+    "name": "Fault detection test (held-out)",
+    "status": "pass",
+    "value": "AUC 0.851",
+    "rule": ">= 0.85 pass, 0.7-0.85 review, < 0.7 fail",
+    "detail": "AUC is the chance that a fault window scores higher than a normal window (0.5 = coin flip, 1.0 = perfect).",
+    "fix": ""
+   },
+   {
+    "id": "false_alarm",
+    "name": "False alarms on held-out normal",
+    "status": "warn",
+    "value": "18.1% of windows",
+    "rule": "< 10% pass, 10%-20% review, > 20% fail",
+    "detail": "Share of healthy windows from unseen recordings that still raised a warning.",
+    "fix": "Record normal at more speeds and loads so the baseline covers real running."
+   },
+   {
+    "id": "leakage",
+    "name": "Independent test data",
+    "status": "pass",
+    "value": "split by recording, 0.0% duplicate rows",
+    "rule": "split by recording, no duplicates",
+    "detail": "Training, calibration and validation use different recordings.",
+    "fix": ""
+   }
+  ],
+  "relay_allowed": false,
+  "export_allowed": true,
+  "reasons": [
+   "This is the MaFaulDa reference model: it is never connected to a relay or copied to another motor.",
+   "Some checks need review. The bundle can be exported and runs in shadow mode first."
+  ],
+  "fixes": [
+   "Normal running data: Record at least 5 separate normal runs of 60 s each at the normal voltage and load.",
+   "Operating condition spread: Keep voltage and load fixed, or record normal at each operating point.",
+   "False alarms on held-out normal: Record normal at more speeds and loads so the baseline covers real running."
+  ],
+  "production_gaps": []
+ },
+ "quality_measures": {
+  "n_vibration_alive": 6,
+  "fs_known": true,
+  "fs": 50000.0,
+  "fs_consistent": true,
+  "fs_method": "documented MaFaulDa rate",
+  "normal_seconds": 125.0,
+  "normal_recordings": 25,
+  "fault_classes": {
+   "horizontal-misalignment": 16,
+   "imbalance": 24,
+   "overhang": 16,
+   "underhang": 16,
+   "vertical-misalignment": 16
+  },
+  "dead_channels": [],
+  "nan_fraction": 0.0,
+  "outlier_fraction": 0.0,
+  "rms_cv": 0.14364890047453371,
+  "bimodal": false,
+  "operating_spread": {
+   "speed": 0.41226179112994743
+  },
+  "auc": 0.8507318078746651,
+  "false_alarm": 0.18095238095238095,
+  "split_independent": true,
+  "leakage_overlap": 0.0,
+  "reference_model": true,
+  "shaft_hz": 36.4544
+ },
+ "baseline_stats": {
+  "under_x_mean": {
+   "mean": 0.005755750236650933,
+   "std": 0.006814100798461744
+  },
+  "under_x_std": {
+   "mean": 0.8169711756411397,
+   "std": 0.17888826662459403
+  },
+  "under_x_rms": {
+   "mean": 0.8170185688368408,
+   "std": 0.1788937993665394
+  },
+  "under_x_max": {
+   "mean": 3.2384152283744205,
+   "std": 0.4420167512285776
+  },
+  "under_x_kurt": {
+   "mean": 2.589212536999941,
+   "std": 0.3952934934479244
+  },
+  "under_x_crest": {
+   "mean": 4.054019575773128,
+   "std": 0.5060500987903261
+  },
+  "under_y_mean": {
+   "mean": -0.000466599476985885,
+   "std": 0.0008300614905600517
+  },
+  "under_y_std": {
+   "mean": 0.4070614194511671,
+   "std": 0.07821117303387182
+  },
+  "under_y_rms": {
+   "mean": 0.4070625304793382,
+   "std": 0.07821117313134517
+  },
+  "under_y_max": {
+   "mean": 1.9999606370925904,
+   "std": 0.45831884307145165
+  },
+  "under_y_kurt": {
+   "mean": 2.8760991446091286,
+   "std": 0.434008515734847
+  },
+  "under_y_crest": {
+   "mean": 4.910421792258248,
+   "std": 0.4683570417391151
+  },
+  "under_z_mean": {
+   "mean": 0.00038278328732163056,
+   "std": 0.0002763217902016666
+  },
+  "under_z_std": {
+   "mean": 0.1626149018945239,
+   "std": 0.08481400030756052
+  },
+  "under_z_rms": {
+   "mean": 0.16261575618069565,
+   "std": 0.08481367381906535
+  },
+  "under_z_max": {
+   "mean": 0.8337795539980843,
+   "std": 0.48540127382339343
+  },
+  "under_z_kurt": {
+   "mean": 3.1373680601362097,
+   "std": 0.22411783662924598
+  },
+  "under_z_crest": {
+   "mean": 4.908076287986439,
+   "std": 0.7812278459333618
+  },
+  "over_x_mean": {
+   "mean": 0.015076799106150346,
+   "std": 0.09628825382982645
+  },
+  "over_x_std": {
+   "mean": 0.5143469224236005,
+   "std": 0.20515882334881624
+  },
+  "over_x_rms": {
+   "mean": 0.5221162067298242,
+   "std": 0.2085938219109834
+  },
+  "over_x_max": {
+   "mean": 1.7904770826536511,
+   "std": 0.6684532801476766
+  },
+  "over_x_kurt": {
+   "mean": 2.8633352568571504,
+   "std": 0.2854973489888202
+  },
+  "over_x_crest": {
+   "mean": 3.499224189777193,
+   "std": 0.372932741237084
+  },
+  "over_y_mean": {
+   "mean": 0.0030589601755945,
+   "std": 0.0020997127267875985
+  },
+  "over_y_std": {
+   "mean": 0.03216910979165638,
+   "std": 0.00636273429521686
+  },
+  "over_y_rms": {
+   "mean": 0.03236503853256933,
+   "std": 0.006449484977709608
+  },
+  "over_y_max": {
+   "mean": 0.09851110128183209,
+   "std": 0.036658162705420085
+  },
+  "over_y_kurt": {
+   "mean": 2.277907630203417,
+   "std": 0.38203298649604095
+  },
+  "over_y_crest": {
+   "mean": 2.970436365014346,
+   "std": 0.5775878109317945
+  },
+  "over_z_mean": {
+   "mean": 0.026502187545441095,
+   "std": 0.11322511620294864
+  },
+  "over_z_std": {
+   "mean": 0.3519316246297944,
+   "std": 0.12087788240919048
+  },
+  "over_z_rms": {
+   "mean": 0.369390435203174,
+   "std": 0.12450887727022705
+  },
+  "over_z_max": {
+   "mean": 1.4046931736052983,
+   "std": 0.456582659523113
+  },
+  "over_z_kurt": {
+   "mean": 2.8105575182007443,
+   "std": 0.2885178592734478
+  },
+  "over_z_crest": {
+   "mean": 3.8343765945735773,
+   "std": 0.503282581898081
+  },
+  "under_mag_mean": {
+   "mean": 0.846145612280377,
+   "std": 0.09751566396270292
+  },
+  "under_mag_std": {
+   "mean": 0.419160384779809,
+   "std": 0.060888784027630906
+  },
+  "under_mag_rms": {
+   "mean": 0.9443565101803519,
+   "std": 0.1143016781386547
+  },
+  "fft_dom_hz": {
+   "mean": 11779.057142857142,
+   "std": 7852.248762038052
+  },
+  "aux_0": {
+   "mean": 0.007994134059953471,
+   "std": 0.0022298522056453116
+  },
+  "aux_1": {
+   "mean": 0.02228757623768967,
+   "std": 0.0034827707754779883
+  },
+  "aux_2": {
+   "mean": 0.08428402639676194,
+   "std": 0.02141834286082339
+  },
+  "aux_3": {
+   "mean": 0.15783662232957937,
+   "std": 0.05502183210878657
+  },
+  "aux_4": {
+   "mean": 0.7275672990547873,
+   "std": 0.07807981018807135
+  },
+  "aux_5": {
+   "mean": 0.011982272404887457,
+   "std": 0.001404903629814176
+  },
+  "aux_6": {
+   "mean": 0.17317726843785217,
+   "std": 0.032565196868459746
+  }
+ },
+ "relay_enabled": false,
+ "relay_allowed": false,
+ "profile": "prototype",
+ "note": "Real rig data. Weights, scaler and thresholds are specific to this rig and are never copied to another motor."
+}

@@ -1,0 +1,54 @@
+{
+  "dataset": "MaFaulDa portion downloaded 2026-12-11",
+  "files_by_class": {
+    "horizontal-misalignment": 16,
+    "imbalance": 24,
+    "normal": 25,
+    "overhang": 16,
+    "underhang": 16,
+    "vertical-misalignment": 16
+  },
+  "windows_by_class": {
+    "horizontal-misalignment": 336,
+    "imbalance": 504,
+    "normal": 525,
+    "overhang": 336,
+    "underhang": 336,
+    "vertical-misalignment": 336
+  },
+  "window_seconds": 1.0,
+  "stride_seconds": 0.2,
+  "sampling_hz": 50000,
+  "normal_split_files": {
+    "train": 15,
+    "calibration": 5,
+    "validation": 5
+  },
+  "warning_threshold_raw_score": 0.07654332733699704,
+  "shutdown_threshold_raw_score": 0.09049277957314326,
+  "stage1_validation": {
+    "auc_normal_val_vs_all_faults": 0.8774994846423418,
+    "false_alarm_rate_validation_normal_windows": 0.0,
+    "recall_by_fault_class_at_warning": {
+      "horizontal-misalignment": 0.11011904761904762,
+      "imbalance": 0.7321428571428571,
+      "overhang": 0.6666666666666666,
+      "underhang": 0.6785714285714286,
+      "vertical-misalignment": 0.2916666666666667
+    }
+  },
+  "stage2_classifier": {
+    "accuracy_held_out_files": 0.3543417366946779,
+    "per_class_f1": {
+      "horizontal-misalignment": 0.13513513513513514,
+      "imbalance": 0.5684931506849316,
+      "normal": 0.14772727272727273,
+      "overhang": 0.5555555555555556,
+      "underhang": 0.21621621621621623,
+      "vertical-misalignment": 0.35268817204301073,
+      "macro avg": 0.3293025837270203,
+      "weighted avg": 0.3326917164304417
+    }
+  },
+  "note": "Real rig data. Do not copy weights/threshold to team 5V motor."
+}

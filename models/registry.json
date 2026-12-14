@@ -1,0 +1,14 @@
+{
+ "motors": [
+  {
+   "id": "dc",
+   "name": "DC",
+   "verdict": "GREEN",
+   "mode": "relay",
+   "relay_enabled": false,
+   "relay_allowed": true,
+   "created": "2026-12-13T19:13:37",
+   "dir": "motors/dc"
+  }
+ ]
+}

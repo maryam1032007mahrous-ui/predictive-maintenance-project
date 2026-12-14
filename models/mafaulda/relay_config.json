@@ -1,0 +1,9 @@
+{
+ "relay_allowed": false,
+ "relay_enabled": false,
+ "relay_via": "esp32",
+ "gpio_pin": null,
+ "manual_reset_required": true,
+ "hard_limits": {},
+ "reason": "Reference model on a lab rig. Never connected to a relay."
+}
